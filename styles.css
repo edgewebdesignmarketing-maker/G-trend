@@ -5,7 +5,7 @@
 :root {
   /* Brand (exact values from the client) */
   --brand:      #41B1F8;  /* 1. company name */
-  --call:       #EE8014;  /* 2. call CTA */
+  --call:       #F7941D;  /* 2. call CTA + the G (logo orange) */
   --white:      #FFFFFF;  /* 3. projects CTA hover fill */
   --black:      #000000;  /* 3. projects CTA hover text */
 
@@ -30,6 +30,7 @@
   --margin: 20px;
   --radius: 0;
   --ease: cubic-bezier(.2, .7, .2, 1);
+  --shadow-at: 100% 0%;
 }
 @media (min-width: 768px)  { :root { --margin: 48px; --fs-brand: clamp(6rem, 10.5vw, 10.5rem); } }
 @media (min-width: 1280px) { :root { --margin: 96px; } }
@@ -71,7 +72,7 @@ h1, p { margin: 0; }
   position: absolute; inset: 0;
   background:
     /* 4. the corner shadow the logo floats in */
-    radial-gradient(ellipse 60% 55% at 100% 0%, rgba(0,0,0,.92) 0%, rgba(0,0,0,.75) 40%, rgba(0,0,0,0) 100%),
+    radial-gradient(ellipse 60% 55% at var(--shadow-at), rgba(0,0,0,.92) 0%, rgba(0,0,0,.75) 40%, rgba(0,0,0,0) 100%),
     /* left side, under the type */
     linear-gradient(90deg, rgba(14,15,17,.90) 0%, rgba(14,15,17,.78) 40%, rgba(14,15,17,.40) 60%, rgba(14,15,17,.05) 80%, rgba(14,15,17,.20) 100%),
     /* top + bottom (letterbox) */
@@ -135,6 +136,7 @@ h1, p { margin: 0; }
   text-shadow: 0 4px 32px rgba(0,0,0,.45);
   margin-left: -0.04em; /* optical alignment of the G */
 }
+.brand__g { color: var(--call); }
 @media (min-width: 768px) { .brand { margin-top: var(--s-5); } }
 
 /* 5. Description */
@@ -205,4 +207,107 @@ h1, p { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn::before { transition: none; }
+}
+
+/* ---------- Quote form ---------- */
+.quote {
+  width: 100%;
+  max-width: 480px;
+  padding: var(--s-4);
+  background: rgba(14, 15, 17, 0.84);
+  border: 1px solid rgba(244, 242, 237, 0.16);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+@media (min-width: 768px) { .quote { padding: var(--s-5); } }
+
+.quote__title {
+  margin: 0 0 var(--s-4);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-m);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+@media (min-width: 768px) { .quote__title { font-size: 1.5625rem; } }
+
+.quote__row {
+  display: grid; gap: var(--s-3);
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: var(--s-3);
+}
+.field { display: grid; gap: var(--s-2); min-width: 0; }
+.field__label { font-size: var(--fs-xs); letter-spacing: 0.04em; color: var(--paper-dim); }
+.field select, .field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--s-3);
+  border: 1px solid rgba(244, 242, 237, 0.22);
+  border-radius: var(--radius);
+  background-color: rgba(244, 242, 237, 0.06);
+  color: var(--paper);
+  font: 500 var(--fs-s)/1 var(--font-text);
+  transition: border-color .2s;
+}
+.field select {
+  appearance: none;
+  padding-right: var(--s-5);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23F4F2ED' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--s-3) center;
+}
+.field select option { color: var(--ink); }
+.field input::placeholder { color: rgba(244, 242, 237, 0.45); }
+.field select:hover, .field input:hover { border-color: rgba(244, 242, 237, 0.45); }
+.field select:focus-visible, .field input:focus-visible { outline: 2px solid var(--brand); outline-offset: 0; border-color: var(--brand); }
+
+.quote__submit {
+  width: 100%;
+  min-height: 56px;
+  margin-top: var(--s-2);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-s);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color .25s var(--ease);
+}
+.quote__submit:hover { background: var(--call); }
+.quote__submit:disabled { opacity: .6; cursor: default; }
+.quote__note { margin-top: var(--s-3); font-size: var(--fs-xs); color: var(--paper-dim); }
+
+/* ---------- Desktop composition: text left, form right-middle, logo bottom-right ---------- */
+@media (min-width: 1024px) {
+  :root { --shadow-at: 100% 100%; }
+  .hero__inner {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-4);
+    grid-template-rows: auto 1fr auto;
+  }
+  .hero__top    { grid-column: 1 / span 7; grid-row: 1; }
+  .hero__bottom { grid-column: 1 / span 7; grid-row: 3; }
+  .quote {
+    grid-column: 8 / span 5; grid-row: 1 / -1;
+    justify-self: end; align-self: start;
+    width: 360px;
+    margin-top: var(--s-6);
+  }
+  .hero__logo { top: auto; bottom: var(--s-5); }
+  .hero__logo img { width: 128px; }
+}
+@media (min-width: 1280px) {
+  .quote { width: 440px; margin-top: var(--s-8); }
+  .hero__logo { bottom: var(--s-6); }
+  .hero__logo img { width: 200px; }
+}
+@media (max-width: 1023px) {
+  .quote { margin-top: var(--s-4); }
 }

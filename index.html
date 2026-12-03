@@ -54,7 +54,7 @@
         <!-- 6. Location + trade -->
         <p class="eyebrow">Sadrokartón Knauf · Rigips <span class="eyebrow__dot" aria-hidden="true">·</span> Snina a&nbsp;okolie</p>
         <!-- 1. Company name -->
-        <h1 class="brand">G-TREND</h1>
+        <h1 class="brand"><span class="brand__g">G</span>-TREND</h1>
       </div>
 
       <div class="hero__bottom">
@@ -67,7 +67,57 @@
           <a class="btn btn--projects" href="#realizacie"><span>Realizácie</span></a>
         </div>
       </div>
+
+      <!-- Quote form (demo: wire the action to a real endpoint before launch) -->
+      <form class="quote" action="[FORM_ENDPOINT]" method="post" novalidate>
+        <h2 class="quote__title">Cenová ponuka na&nbsp;vašu stavbu</h2>
+        <div class="quote__row">
+          <label class="field">
+            <span class="field__label">Čo potrebujete</span>
+            <select name="sluzba" required>
+              <option>Priečka</option>
+              <option>Predstena</option>
+              <option>Podhľad</option>
+              <option>Podkrovie</option>
+              <option>Tmelenie</option>
+              <option>Iné</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Kedy</span>
+            <select name="termin">
+              <option>Čo najskôr</option>
+              <option>Do mesiaca</option>
+              <option>Do 3 mesiacov</option>
+              <option>Len zisťujem</option>
+            </select>
+          </label>
+        </div>
+        <div class="quote__row">
+          <label class="field">
+            <span class="field__label">Obec</span>
+            <input name="obec" type="text" autocomplete="address-level2" placeholder="Snina">
+          </label>
+          <label class="field">
+            <span class="field__label">Váš telefón</span>
+            <input name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="09xx xxx xxx" required>
+          </label>
+        </div>
+        <button class="quote__submit" type="submit">Odoslať dopyt</button>
+        <p class="quote__note" role="status">Ozveme sa vám telefonicky a&nbsp;dohodneme obhliadku.</p>
+      </form>
     </div>
   </main>
+  <script>
+    // Demo only: replace with a real submit once [FORM_ENDPOINT] is known.
+    document.querySelector('.quote').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var tel = this.telefon;
+      var note = this.querySelector('.quote__note');
+      if (!tel.value.trim()) { tel.focus(); note.textContent = 'Doplňte, prosím, telefónne číslo.'; return; }
+      note.textContent = 'Ďakujeme, ozveme sa vám čo najskôr.';
+      this.querySelector('.quote__submit').disabled = true;
+    });
+  </script>
 </body>
 </html>
